@@ -33,7 +33,7 @@ description: "Task list for exam prep app implementation"
 - [ ] T001 Создать каркас Django-проекта в `manage.py`, `exam/__init__.py`, `exam/settings.py`, `exam/urls.py`, `exam/wsgi.py`, `exam/asgi.py`, `core/__init__.py`, `core/apps.py`, `core/migrations/__init__.py`, `core/tests/__init__.py`
 - [ ] T002 [P] Создать `requirements.txt` с зависимостями Django 5.2, psycopg[binary], redis, gunicorn, whitenoise
 - [ ] T003 Настроить `exam/settings.py`: env-driven `SECRET_KEY`, `DEBUG=False` по умолчанию, `ALLOWED_HOSTS`, PostgreSQL из `DB_*`, `CACHES` → `django.core.cache.backends.redis.RedisCache` с `CACHE_URL` и `KEY_PREFIX`, whitenoise, `TEMPLATES`/`STATIC`, `LANGUAGE_CODE=ru-ru`, `LOGIN_URL=/accounts/login/`, `LOGIN_REDIRECT_URL=/topics/`
-- [ ] T004 [P] Создать `Dockerfile` (gunicorn, `collectstatic`), `docker-compose.yml` (web на порту 8001, db postgres:17 с `pg_isready`, valkey valkey/valkey:8 с `valkey-cli ping`, entrypoint `migrate && seed_demo && gunicorn`), `.env.example`, `.dockerignore`, `.gitignore`
+- [ ] T004 [P] Создать `Dockerfile` (gunicorn, `collectstatic`), `docker-compose.yml` (web на порту 8001, db postgres:17 с `pg_isready`, valkey valkey/valkey:8 с `valkey-cli ping`, entrypoint `gunicorn exam.wsgi`; миграции и `seed_demo` выполняются отдельными документированными командами из quickstart.md), `.env.example`, `.dockerignore`, `.gitignore`
 
 ---
 
@@ -46,7 +46,7 @@ description: "Task list for exam prep app implementation"
 - [ ] T005 Создать модели `Topic` и `Question` в `core/models.py` с полями и ограничениями из `data-model.md`: `Topic.id`, `Topic.title`, `Topic.description`, `Topic.created_at`, `Question.id`, `Question.topic`, `Question.text`, `Question.created_at`
 - [ ] T006 Создать модель `AnswerOption` в `core/models.py` с полями `AnswerOption.id`, `AnswerOption.question`, `AnswerOption.order`, `AnswerOption.text`, `AnswerOption.is_correct` по `data-model.md`, включая `UNIQUE (question_id, order)`, частичный уникальный индекс «один правильный» и `CHECK (order BETWEEN 0 AND 5)`
 - [ ] T007 Создать модели `Attempt` и `AttemptQuestion` в `core/models.py` по `data-model.md`: `Attempt.id`, `Attempt.user`, `Attempt.topic`, `Attempt.topic_title`, `Attempt.status`, `Attempt.score`, `Attempt.total`, `Attempt.started_at`, `Attempt.completed_at`, `AttemptQuestion.id`, `AttemptQuestion.attempt`, `AttemptQuestion.position`, `AttemptQuestion.question_text`, `AttemptQuestion.options`, `AttemptQuestion.correct_index`, `AttemptQuestion.selected_index`, `AttemptQuestion.answered_at`, а также индексы `(user, -started_at)` и `(topic, status, score, completed_at)`, `UNIQUE (attempt_id, position)` и CHECK-ограничения
-- [ ] T008 Создать начальную миграцию и миграцию с отложенным constraint-триггером PostgreSQL `question_options_valid` (`DEFERRABLE INITIALLY DEFERRED`, проверка на COMMIT: 2–6 вариантов и ровно один правильный для `AnswerOption.order`/`AnswerOption.is_correct`) в `core/migrations/`
+- [ ] T008 Создать начальную миграцию и миграцию с отложенным constraint-триггером PostgreSQL `question_options_valid` (`DEFERRABLE INITIALLY DEFERRED`, проверка на COMMIT: 2–6 вариантов и ровно один правильный для `AnswerOption.order`/`AnswerOption.is_correct`) и триггером `attempt_snapshot_immutable` (BEFORE UPDATE на `core_attempt` и `core_attemptquestion`) в `core/migrations/`
 - [ ] T009 [P] Создать базовый шаблон и стили в `templates/base.html`, `static/css/app.css`
 - [ ] T010 [P] Связать корневую маршрутизацию в `exam/urls.py` и каркас `core/urls.py` (admin, accounts, core)
 - [ ] T011 [P] Реализовать ключи кэша и безопасный доступ с fallback на БД в `core/cache.py`
@@ -129,7 +129,7 @@ description: "Task list for exam prep app implementation"
 
 ### Tests for User Story 4
 
-- [ ] T030 [P] [US4] Написать тесты лидерборда в `core/tests/test_leaderboard.py`: лучший результат на пользователя, tie-break по раннему `completed_at`, пустое состояние, обновление после новой попытки
+- [ ] T030 [P] [US4] Написать тесты лидерборда в `core/tests/test_leaderboard.py`: лучший результат на пользователя, текущий пользователь присутствует в таблице, tie-break по раннему `completed_at`, пустое состояние, обновление после новой попытки
 
 ### Implementation for User Story 4
 
@@ -149,7 +149,7 @@ description: "Task list for exam prep app implementation"
 
 ### Tests for User Story 5
 
-- [ ] T034 [P] [US5] Написать тесты инвариантов, снимков и отложенного триггера в `core/tests/test_models.py`; тесты триггера БД выполнять только на `TransactionTestCase` (обычный `TestCase` не делает COMMIT)
+- [ ] T034 [P] [US5] Написать тесты инвариантов, снимков и отложенного триггера в `core/tests/test_models.py`; тесты триггера БД выполнять только на `TransactionTestCase` (обычный `TestCase` не делает COMMIT); тесты `attempt_snapshot_immutable`: UPDATE score/снимка после `completed` и повторная запись `selected_index` отклоняются БД
 - [ ] T035 [P] [US5] Написать тесты идемпотентности демо-данных в `core/tests/test_demo_data.py`: 3 темы × 12 вопросов, повторный запуск не создаёт дубликатов
 
 ### Implementation for User Story 5
