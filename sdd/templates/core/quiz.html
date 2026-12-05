@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Вопрос {{ question.position|add:1 }} из {{ attempt.total }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h1 class="h4 mb-0">{{ attempt.topic_title }}</h1>
+  <span class="badge text-bg-secondary">Вопрос {{ question.position|add:1 }} из {{ attempt.total }}</span>
+</div>
+<div class="progress mb-4" role="progressbar" aria-label="Прогресс теста">
+  <div class="progress-bar" style="width: {% widthratio question.position|add:1 attempt.total 100 %}%"></div>
+</div>
+<div class="card">
+  <div class="card-body">
+    <p class="question-text fs-5">{{ question.question_text }}</p>
+    <form method="post" action="{% url 'core:answer' attempt.id question.position %}">
+      {% csrf_token %}
+      <div class="option-list">
+        {% for index, option in options %}
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="option" id="option-{{ index }}" value="{{ index }}" required>
+            <label class="form-check-label" for="option-{{ index }}">{{ option }}</label>
+          </div>
+        {% endfor %}
+      </div>
+      <button type="submit" class="btn btn-primary mt-3">Ответить</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

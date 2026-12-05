@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Результат теста{% endblock %}
+{% block content %}
+<div class="card mb-4">
+  <div class="card-body">
+    <h1 class="h3">{{ attempt.topic_title }}</h1>
+    <p class="fs-5 mb-1">Правильных ответов: <strong>{{ attempt.score }}</strong> из {{ attempt.total }}</p>
+    {% if attempt.completed_at %}<p class="text-muted">Завершено: {{ attempt.completed_at|date:"d.m.Y H:i" }}</p>{% endif %}
+    <a class="btn btn-outline-primary" href="{% url 'core:topics' %}">К темам</a>
+  </div>
+</div>
+<h2 class="h5 mb-3">Разбор ответов</h2>
+{% for q in questions %}
+  <div class="card mb-2 {% if q.is_correct %}result-correct{% else %}result-wrong{% endif %}">
+    <div class="card-body">
+      <p class="mb-1"><strong>{{ q.position|add:1 }}.</strong> {{ q.text }}</p>
+      {% if q.is_correct %}
+        <p class="mb-0 text-success">Ваш ответ: {{ q.selected }} (верно)</p>
+      {% else %}
+        <p class="mb-1 text-danger">Ваш ответ: {% if q.selected %}{{ q.selected }}{% else %}нет ответа{% endif %}</p>
+        <p class="mb-0 text-success">Правильный ответ: {{ q.correct }}</p>
+      {% endif %}
+    </div>
+  </div>
+{% endfor %}
+{% endblock %}

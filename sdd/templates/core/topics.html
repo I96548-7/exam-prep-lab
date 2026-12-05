@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Темы подготовки{% endblock %}
+{% block content %}
+{% if topic %}
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'core:topics' %}">Темы</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ topic.title }}</li>
+    </ol>
+  </nav>
+  <div class="card mb-4">
+    <div class="card-body">
+      <h1 class="h3">{{ topic.title }}</h1>
+      {% if topic.description %}<p class="text-muted">{{ topic.description }}</p>{% endif %}
+      <p class="mb-3">Вопросов в теме: {{ topic.questions.count }}</p>
+      <form method="post" action="{% url 'core:start_attempt' topic.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">Начать тест</button>
+      </form>
+    </div>
+  </div>
+{% else %}
+  <h1 class="h3 mb-4">Темы подготовки</h1>
+  <div class="row g-3">
+    {% for topic in topics %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card topic-card h-100">
+          <div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title">{{ topic.title }}</h2>
+            <p class="card-text text-muted flex-grow-1">{{ topic.description }}</p>
+            <p class="small text-muted mb-2">Вопросов: {{ topic.question_count }}</p>
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-primary btn-sm" href="{% url 'core:topic_detail' topic.id %}">Открыть</a>
+              <form method="post" action="{% url 'core:start_attempt' topic.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-sm">Начать тест</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">Тем пока нет.</p>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

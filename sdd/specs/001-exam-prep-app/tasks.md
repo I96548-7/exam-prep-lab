@@ -65,15 +65,15 @@ description: "Task list for exam prep app implementation"
 
 ### Tests for User Story 1
 
-- [ ] T014 [P] [US1] Написать тесты прохождения теста в `core/tests/test_quiz_flow.py`: 10 случайных вопросов, все вопросы при их числе < 10, сообщение при пустой теме, индикатор «Вопрос N из M», неизменяемость ответа при повторном POST, отклонение недопустимого индекса
+- [X] T014 [P] [US1] Написать тесты прохождения теста в `core/tests/test_quiz_flow.py`: 10 случайных вопросов, все вопросы при их числе < 10, сообщение при пустой теме, индикатор «Вопрос N из M», неизменяемость ответа при повторном POST, отклонение недопустимого индекса
 
 ### Implementation for User Story 1
 
-- [ ] T015 [US1] Реализовать `start_attempt`, `answer_question`, `finish_attempt` в `core/services.py`: снимки в одной транзакции, `min(10, N)`, условный UPDATE по `AttemptQuestion.selected_index IS NULL`, проверка индекса по `AttemptQuestion.options`, расчёт `Attempt.score`/`Attempt.total` и переход `Attempt.status` в `completed`
-- [ ] T016 [US1] Реализовать список тем и карточку темы в `core/views.py` и шаблон `templates/core/topics.html`
-- [ ] T017 [US1] Реализовать старт попытки, текущий вопрос, приём ответа и страницу результата в `core/views.py` (400 на недопустимый вариант, 302 вперёд на уже отвеченный вопрос)
-- [ ] T018 [US1] Создать шаблоны вопроса и результата в `templates/core/quiz.html`, `templates/core/result.html`
-- [ ] T019 [US1] Связать маршруты теста в `core/urls.py` согласно `contracts/http-routes.md`
+- [X] T015 [US1] Реализовать `start_attempt`, `answer_question`, `finish_attempt` в `core/services.py`: снимки в одной транзакции, `min(10, N)`, условный UPDATE по `AttemptQuestion.selected_index IS NULL`, проверка индекса по `AttemptQuestion.options`, расчёт `Attempt.score`/`Attempt.total` и переход `Attempt.status` в `completed`
+- [X] T016 [US1] Реализовать список тем и карточку темы в `core/views.py` и шаблон `templates/core/topics.html`
+- [X] T017 [US1] Реализовать старт попытки, текущий вопрос, приём ответа и страницу результата в `core/views.py` (400 на недопустимый вариант, 302 вперёд на уже отвеченный вопрос)
+- [X] T018 [US1] Создать шаблоны вопроса и результата в `templates/core/quiz.html`, `templates/core/result.html`
+- [X] T019 [US1] Связать маршруты теста в `core/urls.py` согласно `contracts/http-routes.md`
 
 **Checkpoint**: US1 полностью функциональна и проверяема независимо
 
