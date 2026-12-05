@@ -87,14 +87,14 @@ description: "Task list for exam prep app implementation"
 
 ### Tests for User Story 2
 
-- [ ] T020 [P] [US2] Написать тесты аутентификации в `core/tests/test_auth.py`: регистрация, вход, выход, редирект анонимного пользователя на login, ошибка при неверных данных
+- [X] T020 [P] [US2] Написать тесты аутентификации в `core/tests/test_auth.py`: регистрация, вход, выход, редирект анонимного пользователя на login, ошибка при неверных данных
 
 ### Implementation for User Story 2
 
-- [ ] T021 [US2] Реализовать `RegisterForm` в `core/forms.py` с валидацией паролей для полей `User.username` и `User.password` (см. `data-model.md` → User)
-- [ ] T022 [US2] Реализовать view регистрации и подключить `login`/`logout` в `core/views.py`, `exam/urls.py`
-- [ ] T023 [US2] Создать шаблоны входа и регистрации в `templates/registration/login.html`, `templates/registration/register.html`
-- [ ] T024 [US2] Защитить все страницы приложения через `login_required` в `core/views.py` и проверить редиректы по `contracts/http-routes.md`
+- [X] T021 [US2] Реализовать `RegisterForm` в `core/forms.py` с валидацией паролей для полей `User.username` и `User.password` (см. `data-model.md` → User)
+- [X] T022 [US2] Реализовать view регистрации и подключить `login`/`logout` в `core/views.py`, `exam/urls.py`
+- [X] T023 [US2] Создать шаблоны входа и регистрации в `templates/registration/login.html`, `templates/registration/register.html`
+- [X] T024 [US2] Защитить все страницы приложения через `login_required` в `core/views.py` и проверить редиректы по `contracts/http-routes.md`
 
 **Checkpoint**: US1 и US2 работают независимо
 

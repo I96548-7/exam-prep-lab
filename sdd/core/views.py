@@ -7,6 +7,7 @@ from django.views.decorators.http import require_POST
 
 from . import cache as cache_helpers
 from . import services
+from .forms import RegisterForm
 from .models import Attempt, Topic
 
 
@@ -26,6 +27,22 @@ def next_unanswered_position(attempt):
 @login_required
 def home(request):
     return redirect("core:topics")
+
+
+def register(request):
+    if request.user.is_authenticated:
+        return redirect("core:topics")
+    if request.method == "POST":
+        form = RegisterForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request, "Аккаунт создан. Теперь войдите под новыми данными."
+            )
+            return redirect("login")
+    else:
+        form = RegisterForm()
+    return render(request, "registration/register.html", {"form": form})
 
 
 @login_required
