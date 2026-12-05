@@ -148,6 +148,14 @@ def answer(request, attempt_id, position):
 
 
 @login_required
+def my_results(request):
+    attempts = request.user.attempts.filter(
+        status=Attempt.Status.COMPLETED
+    ).order_by("-started_at")
+    return render(request, "core/my_results.html", {"attempts": attempts})
+
+
+@login_required
 def result(request, attempt_id):
     attempt = get_owned_attempt(request, attempt_id)
     if attempt.status != Attempt.Status.COMPLETED:

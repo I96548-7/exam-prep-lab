@@ -108,14 +108,14 @@ description: "Task list for exam prep app implementation"
 
 ### Tests for User Story 3
 
-- [ ] T025 [P] [US3] Написать тесты приватности и истории в `core/tests/test_privacy.py`: своя попытка 200, чужая 404, анонимный редирект на login, сортировка `-started_at`, пустое состояние
+- [X] T025 [P] [US3] Написать тесты приватности и истории в `core/tests/test_privacy.py`: своя попытка 200, чужая 404, анонимный редирект на login, сортировка `-started_at`, пустое состояние
 
 ### Implementation for User Story 3
 
-- [ ] T026 [US3] Реализовать проверку владельца попытки (404 для чужой) в `core/views.py`
-- [ ] T027 [US3] Реализовать страницу «Мои результаты» с историей завершённых попыток в `core/views.py`
-- [ ] T028 [US3] Создать шаблон истории в `templates/core/my_results.html`
-- [ ] T029 [US3] Связать маршруты `/my-results/` и `/attempts/<id>/` в `core/urls.py`
+- [X] T026 [US3] Реализовать проверку владельца попытки (404 для чужой) в `core/views.py`
+- [X] T027 [US3] Реализовать страницу «Мои результаты» с историей завершённых попыток в `core/views.py`
+- [X] T028 [US3] Создать шаблон истории в `templates/core/my_results.html`
+- [X] T029 [US3] Связать маршруты `/my-results/` и `/attempts/<id>/` в `core/urls.py`
 
 **Checkpoint**: US3 работает независимо от US4
 

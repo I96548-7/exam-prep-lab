@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Мои результаты{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Мои результаты</h1>
+{% if attempts %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th scope="col">Тема</th>
+          <th scope="col">Дата</th>
+          <th scope="col">Результат</th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for attempt in attempts %}
+          <tr>
+            <td>{{ attempt.topic_title }}</td>
+            <td>{{ attempt.started_at|date:"d.m.Y H:i" }}</td>
+            <td>{{ attempt.score }} из {{ attempt.total }}</td>
+            <td><a class="btn btn-outline-primary btn-sm" href="{% url 'core:result' attempt.id %}">Подробнее</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    У вас пока нет завершённых попыток. Выберите тему и пройдите первый тест.
+  </div>
+  <a class="btn btn-primary" href="{% url 'core:topics' %}">К темам</a>
+{% endif %}
+{% endblock %}

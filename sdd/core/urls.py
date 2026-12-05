@@ -21,4 +21,5 @@ urlpatterns = [
         name="answer",
     ),
     path("attempts/<int:attempt_id>/result/", views.result, name="result"),
+    path("my-results/", views.my_results, name="my_results"),
 ]
