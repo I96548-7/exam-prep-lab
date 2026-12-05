@@ -1,0 +1,35 @@
+body {
+  background-color: #f7f8fa;
+}
+
+.topic-card {
+  transition: box-shadow 0.15s ease-in-out;
+}
+
+.topic-card:hover {
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+}
+
+.question-text {
+  white-space: pre-line;
+}
+
+.option-list .form-check {
+  padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+  background-color: #fff;
+}
+
+.option-list .form-check:hover {
+  border-color: #0d6efd;
+}
+
+.result-correct {
+  border-left: 4px solid #198754;
+}
+
+.result-wrong {
+  border-left: 4px solid #dc3545;
+}

@@ -43,15 +43,15 @@ description: "Task list for exam prep app implementation"
 
 **⚠️ CRITICAL**: Работа над историями начинается только после этой фазы
 
-- [ ] T005 Создать модели `Topic` и `Question` в `core/models.py` с полями и ограничениями из `data-model.md`: `Topic.id`, `Topic.title`, `Topic.description`, `Topic.created_at`, `Question.id`, `Question.topic`, `Question.text`, `Question.created_at`
-- [ ] T006 Создать модель `AnswerOption` в `core/models.py` с полями `AnswerOption.id`, `AnswerOption.question`, `AnswerOption.order`, `AnswerOption.text`, `AnswerOption.is_correct` по `data-model.md`, включая `UNIQUE (question_id, order)`, частичный уникальный индекс «один правильный» и `CHECK (order BETWEEN 0 AND 5)`
-- [ ] T007 Создать модели `Attempt` и `AttemptQuestion` в `core/models.py` по `data-model.md`: `Attempt.id`, `Attempt.user`, `Attempt.topic`, `Attempt.topic_title`, `Attempt.status`, `Attempt.score`, `Attempt.total`, `Attempt.started_at`, `Attempt.completed_at`, `AttemptQuestion.id`, `AttemptQuestion.attempt`, `AttemptQuestion.position`, `AttemptQuestion.question_text`, `AttemptQuestion.options`, `AttemptQuestion.correct_index`, `AttemptQuestion.selected_index`, `AttemptQuestion.answered_at`, а также индексы `(user, -started_at)` и `(topic, status, score, completed_at)`, `UNIQUE (attempt_id, position)` и CHECK-ограничения
-- [ ] T008 Создать начальную миграцию и миграцию с отложенным constraint-триггером PostgreSQL `question_options_valid` (`DEFERRABLE INITIALLY DEFERRED`, проверка на COMMIT: 2–6 вариантов и ровно один правильный для `AnswerOption.order`/`AnswerOption.is_correct`) и триггером `attempt_snapshot_immutable` (BEFORE UPDATE на `core_attempt` и `core_attemptquestion`) в `core/migrations/`
-- [ ] T009 [P] Создать базовый шаблон и стили в `templates/base.html`, `static/css/app.css`
-- [ ] T010 [P] Связать корневую маршрутизацию в `exam/urls.py` и каркас `core/urls.py` (admin, accounts, core)
-- [ ] T011 [P] Реализовать ключи кэша и безопасный доступ с fallback на БД в `core/cache.py`
-- [ ] T012 Реализовать инвалидацию кэша сигналами для `Topic`, `Question`, `AnswerOption`, `Attempt` в `core/signals.py` и подключить их в `core/apps.py` (зависит от T011)
-- [ ] T013 Реализовать идемпотентную команду `seed_demo` (3 темы × 12 вопросов, `get_or_create` по естественным ключам) в `core/management/commands/seed_demo.py`
+- [X] T005 Создать модели `Topic` и `Question` в `core/models.py` с полями и ограничениями из `data-model.md`: `Topic.id`, `Topic.title`, `Topic.description`, `Topic.created_at`, `Question.id`, `Question.topic`, `Question.text`, `Question.created_at`
+- [X] T006 Создать модель `AnswerOption` в `core/models.py` с полями `AnswerOption.id`, `AnswerOption.question`, `AnswerOption.order`, `AnswerOption.text`, `AnswerOption.is_correct` по `data-model.md`, включая `UNIQUE (question_id, order)`, частичный уникальный индекс «один правильный» и `CHECK (order BETWEEN 0 AND 5)`
+- [X] T007 Создать модели `Attempt` и `AttemptQuestion` в `core/models.py` по `data-model.md`: `Attempt.id`, `Attempt.user`, `Attempt.topic`, `Attempt.topic_title`, `Attempt.status`, `Attempt.score`, `Attempt.total`, `Attempt.started_at`, `Attempt.completed_at`, `AttemptQuestion.id`, `AttemptQuestion.attempt`, `AttemptQuestion.position`, `AttemptQuestion.question_text`, `AttemptQuestion.options`, `AttemptQuestion.correct_index`, `AttemptQuestion.selected_index`, `AttemptQuestion.answered_at`, а также индексы `(user, -started_at)` и `(topic, status, score, completed_at)`, `UNIQUE (attempt_id, position)` и CHECK-ограничения
+- [X] T008 Создать начальную миграцию и миграцию с отложенным constraint-триггером PostgreSQL `question_options_valid` (`DEFERRABLE INITIALLY DEFERRED`, проверка на COMMIT: 2–6 вариантов и ровно один правильный для `AnswerOption.order`/`AnswerOption.is_correct`) и триггером `attempt_snapshot_immutable` (BEFORE UPDATE на `core_attempt` и `core_attemptquestion`) в `core/migrations/`
+- [X] T009 [P] Создать базовый шаблон и стили в `templates/base.html`, `static/css/app.css`
+- [X] T010 [P] Связать корневую маршрутизацию в `exam/urls.py` и каркас `core/urls.py` (admin, accounts, core)
+- [X] T011 [P] Реализовать ключи кэша и безопасный доступ с fallback на БД в `core/cache.py`
+- [X] T012 Реализовать инвалидацию кэша сигналами для `Topic`, `Question`, `AnswerOption`, `Attempt` в `core/signals.py` и подключить их в `core/apps.py` (зависит от T011)
+- [X] T013 Реализовать идемпотентную команду `seed_demo` (3 темы × 12 вопросов, `get_or_create` по естественным ключам) в `core/management/commands/seed_demo.py`
 
 **Checkpoint**: Каркас готов — истории можно реализовывать параллельно
 
