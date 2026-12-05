@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Таблица лидеров: {{ topic.title }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Таблица лидеров: {{ topic.title }}</h1>
+  <form method="post" action="{% url 'core:start_attempt' topic.id %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary btn-sm">Начать тест</button>
+  </form>
+</div>
+{% if entries %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Пользователь</th>
+          <th scope="col">Результат</th>
+          <th scope="col">Дата</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in entries %}
+          <tr {% if entry.username == user.username %}class="table-primary"{% endif %}>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ entry.username }}</td>
+            <td>{{ entry.score }} из {{ entry.total }}</td>
+            <td>{{ entry.completed_at|date:"d.m.Y H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="alert alert-info">Пока никто не прошёл этот тест. Станьте первым!</div>
+{% endif %}
+<a class="btn btn-outline-secondary btn-sm" href="{% url 'core:topic_detail' topic.id %}">К теме</a>
+{% endblock %}

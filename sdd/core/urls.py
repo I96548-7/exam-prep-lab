@@ -8,6 +8,11 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("topics/", views.topics, name="topics"),
     path("topics/<int:topic_id>/", views.topic_detail, name="topic_detail"),
+    path(
+        "topics/<int:topic_id>/leaderboard/",
+        views.leaderboard,
+        name="leaderboard",
+    ),
     path("topics/<int:topic_id>/start/", views.start_attempt, name="start_attempt"),
     path("attempts/<int:attempt_id>/", views.attempt_entry, name="attempt"),
     path(

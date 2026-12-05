@@ -129,13 +129,13 @@ description: "Task list for exam prep app implementation"
 
 ### Tests for User Story 4
 
-- [ ] T030 [P] [US4] Написать тесты лидерборда в `core/tests/test_leaderboard.py`: лучший результат на пользователя, текущий пользователь присутствует в таблице, tie-break по раннему `completed_at`, пустое состояние, обновление после новой попытки
+- [X] T030 [P] [US4] Написать тесты лидерборда в `core/tests/test_leaderboard.py`: лучший результат на пользователя, текущий пользователь присутствует в таблице, tie-break по раннему `completed_at`, пустое состояние, обновление после новой попытки
 
 ### Implementation for User Story 4
 
-- [ ] T031 [US4] Реализовать запрос лидерборда (`DISTINCT ON (user_id)` + сортировка по `-score, completed_at, id` для `Attempt.status`, `Attempt.score`, `Attempt.completed_at`) и кэширование в `core/services.py`, `core/cache.py`
-- [ ] T032 [US4] Реализовать view и шаблон таблицы лидеров в `core/views.py`, `templates/core/leaderboard.html`
-- [ ] T033 [US4] Связать маршрут лидерборда и ссылку с карточки темы в `core/urls.py`, `templates/core/topics.html`
+- [X] T031 [US4] Реализовать запрос лидерборда (`DISTINCT ON (user_id)` + сортировка по `-score, completed_at, id` для `Attempt.status`, `Attempt.score`, `Attempt.completed_at`) и кэширование в `core/services.py`, `core/cache.py`
+- [X] T032 [US4] Реализовать view и шаблон таблицы лидеров в `core/views.py`, `templates/core/leaderboard.html`
+- [X] T033 [US4] Связать маршрут лидерборда и ссылку с карточки темы в `core/urls.py`, `templates/core/topics.html`
 
 **Checkpoint**: US3 и US4 работают независимо
 

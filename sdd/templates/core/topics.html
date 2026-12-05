@@ -13,12 +13,27 @@
       <h1 class="h3">{{ topic.title }}</h1>
       {% if topic.description %}<p class="text-muted">{{ topic.description }}</p>{% endif %}
       <p class="mb-3">Вопросов в теме: {{ topic.questions.count }}</p>
-      <form method="post" action="{% url 'core:start_attempt' topic.id %}">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-primary">Начать тест</button>
-      </form>
+      <div class="d-flex gap-2">
+        <form method="post" action="{% url 'core:start_attempt' topic.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary">Начать тест</button>
+        </form>
+        <a class="btn btn-outline-secondary" href="{% url 'core:leaderboard' topic.id %}">Таблица лидеров</a>
+      </div>
     </div>
   </div>
+  {% if best_results %}
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Лучшие результаты</h2>
+        <ol class="mb-0">
+          {% for entry in best_results %}
+            <li>{{ entry.username }} — {{ entry.score }} из {{ entry.total }} <span class="text-muted small">({{ entry.completed_at|date:"d.m.Y H:i" }})</span></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  {% endif %}
 {% else %}
   <h1 class="h3 mb-4">Темы подготовки</h1>
   <div class="row g-3">
@@ -29,6 +44,9 @@
             <h2 class="h5 card-title">{{ topic.title }}</h2>
             <p class="card-text text-muted flex-grow-1">{{ topic.description }}</p>
             <p class="small text-muted mb-2">Вопросов: {{ topic.question_count }}</p>
+            {% if topic.user_best %}
+              <p class="small mb-2">Ваш лучший результат: {{ topic.user_best.score }} из {{ topic.user_best.total }}</p>
+            {% endif %}
             <div class="d-flex gap-2">
               <a class="btn btn-outline-primary btn-sm" href="{% url 'core:topic_detail' topic.id %}">Открыть</a>
               <form method="post" action="{% url 'core:start_attempt' topic.id %}">

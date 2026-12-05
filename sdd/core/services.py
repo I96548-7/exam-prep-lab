@@ -4,6 +4,7 @@ from django.db import transaction
 from django.db.models import F
 from django.utils import timezone
 
+from . import cache as cache_helpers
 from .models import Attempt, AttemptQuestion, Question
 
 QUESTIONS_PER_ATTEMPT = 10
@@ -94,3 +95,62 @@ def finish_attempt(attempt):
     locked.completed_at = timezone.now()
     locked.save(update_fields=["status", "score", "total", "completed_at"])
     return locked
+
+
+def build_leaderboard(topic):
+    rows = (
+        Attempt.objects.filter(topic=topic, status=Attempt.Status.COMPLETED)
+        .select_related("user")
+        .order_by("user_id", "-score", "completed_at", "id")
+        .distinct("user_id")
+    )
+    entries = [
+        {
+            "id": attempt.id,
+            "username": attempt.user.username,
+            "score": attempt.score,
+            "total": attempt.total,
+            "completed_at": attempt.completed_at,
+        }
+        for attempt in rows
+    ]
+    entries.sort(
+        key=lambda entry: (
+            -entry["score"],
+            entry["completed_at"] or timezone.now(),
+            entry["id"],
+        )
+    )
+    return entries
+
+
+def get_leaderboard(topic):
+    return cache_helpers.get_or_compute(
+        cache_helpers.leaderboard_key(topic.pk),
+        lambda: build_leaderboard(topic),
+    )
+
+
+def get_best_results(topic):
+    return cache_helpers.get_or_compute(
+        cache_helpers.best_results_key(topic.pk),
+        lambda: build_leaderboard(topic)[:3],
+    )
+
+
+def get_user_best(user):
+    def compute():
+        rows = (
+            Attempt.objects.filter(user=user, status=Attempt.Status.COMPLETED)
+            .order_by("topic_id", "-score", "completed_at", "id")
+            .distinct("topic_id")
+        )
+        return {
+            attempt.topic_id: {"score": attempt.score, "total": attempt.total}
+            for attempt in rows
+            if attempt.topic_id is not None
+        }
+
+    return cache_helpers.get_or_compute(
+        cache_helpers.user_best_key(user.pk), compute
+    )

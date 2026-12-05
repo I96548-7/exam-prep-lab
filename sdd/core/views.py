@@ -62,13 +62,35 @@ def topics(request):
     topic_list = cache_helpers.get_or_compute(
         cache_helpers.TOPICS_LIST_KEY, compute_topics
     )
-    return render(request, "core/topics.html", {"topics": topic_list})
+    user_best = services.get_user_best(request.user)
+    topics_with_best = [
+        {**topic, "user_best": user_best.get(topic["id"])} for topic in topic_list
+    ]
+    return render(request, "core/topics.html", {"topics": topics_with_best})
 
 
 @login_required
 def topic_detail(request, topic_id):
     topic = get_object_or_404(Topic, pk=topic_id)
-    return render(request, "core/topics.html", {"topics": [], "topic": topic})
+    return render(
+        request,
+        "core/topics.html",
+        {
+            "topics": [],
+            "topic": topic,
+            "best_results": services.get_best_results(topic),
+        },
+    )
+
+
+@login_required
+def leaderboard(request, topic_id):
+    topic = get_object_or_404(Topic, pk=topic_id)
+    return render(
+        request,
+        "core/leaderboard.html",
+        {"topic": topic, "entries": services.get_leaderboard(topic)},
+    )
 
 
 @login_required
