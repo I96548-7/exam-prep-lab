@@ -30,10 +30,10 @@ description: "Task list for exam prep app implementation"
 
 **Purpose**: Инициализация проекта и окружения
 
-- [ ] T001 Создать каркас Django-проекта в `manage.py`, `exam/__init__.py`, `exam/settings.py`, `exam/urls.py`, `exam/wsgi.py`, `exam/asgi.py`, `core/__init__.py`, `core/apps.py`, `core/migrations/__init__.py`, `core/tests/__init__.py`
-- [ ] T002 [P] Создать `requirements.txt` с зависимостями Django 5.2, psycopg[binary], redis, gunicorn, whitenoise
-- [ ] T003 Настроить `exam/settings.py`: env-driven `SECRET_KEY`, `DEBUG=False` по умолчанию, `ALLOWED_HOSTS`, PostgreSQL из `DB_*`, `CACHES` → `django.core.cache.backends.redis.RedisCache` с `CACHE_URL` и `KEY_PREFIX`, whitenoise, `TEMPLATES`/`STATIC`, `LANGUAGE_CODE=ru-ru`, `LOGIN_URL=/accounts/login/`, `LOGIN_REDIRECT_URL=/topics/`
-- [ ] T004 [P] Создать `Dockerfile` (gunicorn, `collectstatic`), `docker-compose.yml` (web на порту 8001, db postgres:17 с `pg_isready`, valkey valkey/valkey:8 с `valkey-cli ping`, entrypoint `gunicorn exam.wsgi`; миграции и `seed_demo` выполняются отдельными документированными командами из quickstart.md), `.env.example`, `.dockerignore`, `.gitignore`
+- [X] T001 Создать каркас Django-проекта в `manage.py`, `exam/__init__.py`, `exam/settings.py`, `exam/urls.py`, `exam/wsgi.py`, `exam/asgi.py`, `core/__init__.py`, `core/apps.py`, `core/migrations/__init__.py`, `core/tests/__init__.py`
+- [X] T002 [P] Создать `requirements.txt` с зависимостями Django 5.2, psycopg[binary], redis, gunicorn, whitenoise
+- [X] T003 Настроить `exam/settings.py`: env-driven `SECRET_KEY`, `DEBUG=False` по умолчанию, `ALLOWED_HOSTS`, PostgreSQL из `DB_*`, `CACHES` → `django.core.cache.backends.redis.RedisCache` с `CACHE_URL` и `KEY_PREFIX`, whitenoise, `TEMPLATES`/`STATIC`, `LANGUAGE_CODE=ru-ru`, `LOGIN_URL=/accounts/login/`, `LOGIN_REDIRECT_URL=/topics/`
+- [X] T004 [P] Создать `Dockerfile` (gunicorn, `collectstatic`), `docker-compose.yml` (web на порту 8001, db postgres:17 с `pg_isready`, valkey valkey/valkey:8 с `valkey-cli ping`, entrypoint `gunicorn exam.wsgi`; миграции и `seed_demo` выполняются отдельными документированными командами из quickstart.md), `.env.example`, `.dockerignore`, `.gitignore`
 
 ---
 

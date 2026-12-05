@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.dockerignore
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+staticfiles/
+*.log
+db.sqlite3
+.opencode/
+.specify/
+specs/
+node_modules/
