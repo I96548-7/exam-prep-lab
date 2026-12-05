@@ -166,11 +166,11 @@ description: "Task list for exam prep app implementation"
 
 **Purpose**: Сквозные проверки, кэш-тесты и финальная валидация
 
-- [ ] T039 [P] Написать тесты кэша в `core/tests/test_cache.py`: попадание, инвалидация сигналами, fallback на БД при недоступном Valkey (backend бросает ошибку соединения)
-- [ ] T040 Настроить `LocMemCache` для запуска тестов в `exam/settings.py`
-- [ ] T041 Добавить логирование ошибок кэша в `exam/settings.py`, `core/cache.py`
-- [ ] T042 Прогнать полный набор тестов и сценарии `specs/001-exam-prep-app/quickstart.md` (docker compose, `seed_demo`, сценарии 1–6, проверка ключей Valkey)
-- [ ] T043 Сверить покрытие FR-001–FR-027 по `specs/001-exam-prep-app/spec.md` и удалить мёртвый код в `core/`
+- [X] T039 [P] Написать тесты кэша в `core/tests/test_cache.py`: попадание, инвалидация сигналами, fallback на БД при недоступном Valkey (backend бросает ошибку соединения)
+- [X] T040 Настроить `LocMemCache` для запуска тестов в `exam/settings.py`
+- [X] T041 Добавить логирование ошибок кэша в `exam/settings.py`, `core/cache.py`
+- [X] T042 Прогнать полный набор тестов и сценарии `specs/001-exam-prep-app/quickstart.md` (docker compose, `seed_demo`, сценарии 1–6, проверка ключей Valkey)
+- [X] T043 Сверить покрытие FR-001–FR-027 по `specs/001-exam-prep-app/spec.md` и удалить мёртвый код в `core/`
 
 ---
 
