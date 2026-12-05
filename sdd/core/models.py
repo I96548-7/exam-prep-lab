@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
 
@@ -99,6 +100,18 @@ class Attempt(models.Model):
     def __str__(self):
         return f"{self.topic_title} ({self.user})"
 
+    def save(self, *args, **kwargs):
+        if self.pk:
+            previous_status = (
+                type(self)
+                .objects.filter(pk=self.pk)
+                .values_list("status", flat=True)
+                .first()
+            )
+            if previous_status == self.Status.COMPLETED:
+                raise ValidationError("Завершённая попытка неизменяема.")
+        super().save(*args, **kwargs)
+
 
 class AttemptQuestion(models.Model):
     attempt = models.ForeignKey(
@@ -132,3 +145,21 @@ class AttemptQuestion(models.Model):
 
     def __str__(self):
         return f"{self.attempt_id}:{self.position}"
+
+    def save(self, *args, **kwargs):
+        if self.pk:
+            previous = (
+                type(self)
+                .objects.filter(pk=self.pk)
+                .values("selected_index", "attempt__status")
+                .first()
+            )
+            if previous:
+                if previous["attempt__status"] == Attempt.Status.COMPLETED:
+                    raise ValidationError("Снимок завершённой попытки неизменяем.")
+                if (
+                    previous["selected_index"] is not None
+                    and self.selected_index != previous["selected_index"]
+                ):
+                    raise ValidationError("Ответ на вопрос уже зафиксирован.")
+        super().save(*args, **kwargs)

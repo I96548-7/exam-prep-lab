@@ -149,14 +149,14 @@ description: "Task list for exam prep app implementation"
 
 ### Tests for User Story 5
 
-- [ ] T034 [P] [US5] Написать тесты инвариантов, снимков и отложенного триггера в `core/tests/test_models.py`; тесты триггера БД выполнять только на `TransactionTestCase` (обычный `TestCase` не делает COMMIT); тесты `attempt_snapshot_immutable`: UPDATE score/снимка после `completed` и повторная запись `selected_index` отклоняются БД
-- [ ] T035 [P] [US5] Написать тесты идемпотентности демо-данных в `core/tests/test_demo_data.py`: 3 темы × 12 вопросов, повторный запуск не создаёт дубликатов
+- [X] T034 [P] [US5] Написать тесты инвариантов, снимков и отложенного триггера в `core/tests/test_models.py`; тесты триггера БД выполнять только на `TransactionTestCase` (обычный `TestCase` не делает COMMIT); тесты `attempt_snapshot_immutable`: UPDATE score/снимка после `completed` и повторная запись `selected_index` отклоняются БД
+- [X] T035 [P] [US5] Написать тесты идемпотентности демо-данных в `core/tests/test_demo_data.py`: 3 темы × 12 вопросов, повторный запуск не создаёт дубликатов
 
 ### Implementation for User Story 5
 
-- [ ] T036 [US5] Настроить Django admin для `Topic` и `Question` с inline-формой вариантов и понятной валидацией 2–6 вариантов/ровно один правильный (`AnswerOption.text`, `AnswerOption.is_correct`, `Question.topic`) в `core/admin.py`, `core/forms.py`; доступ только для `User.is_staff`/`User.is_superuser` (см. `data-model.md` → User)
-- [ ] T037 [US5] Добавить admin action «Загрузить демо-данные», вызывающий `seed_demo`, в `core/admin.py`
-- [ ] T038 [US5] Обеспечить неизменяемость завершённой попытки и чтение истории только из снимков `AttemptQuestion`/`Attempt` в `core/models.py`, `core/services.py`, `core/views.py`
+- [X] T036 [US5] Настроить Django admin для `Topic` и `Question` с inline-формой вариантов и понятной валидацией 2–6 вариантов/ровно один правильный (`AnswerOption.text`, `AnswerOption.is_correct`, `Question.topic`) в `core/admin.py`, `core/forms.py`; доступ только для `User.is_staff`/`User.is_superuser` (см. `data-model.md` → User)
+- [X] T037 [US5] Добавить admin action «Загрузить демо-данные», вызывающий `seed_demo`, в `core/admin.py`
+- [X] T038 [US5] Обеспечить неизменяемость завершённой попытки и чтение истории только из снимков `AttemptQuestion`/`Attempt` в `core/models.py`, `core/services.py`, `core/views.py`
 
 **Checkpoint**: Все истории US1–US5 функциональны независимо
 
